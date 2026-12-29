@@ -5,13 +5,13 @@
   display: grid;
   grid-template-columns: minmax(0, 34fr) minmax(0, 62fr);
   column-gap: 4%;
-  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
   padding-top: clamp(2rem, 3.4vw, 3.4rem);
 }
-.cover h1 { font-size: clamp(2.7rem, 5.1vw, 4.55rem); align-self: end; letter-spacing: -.045em; }
-.cover h2 { margin-block: .95em 1em; font: 700 clamp(1.35rem, 2.12vw, 1.9rem)/1.28 'DM Sans', sans-serif; letter-spacing: -.018em; text-wrap: balance; }
-.portrait { width: 100%; grid-area: 1 / 2 / 5 / 3; align-self: center; border-radius: 1rem; }
-.story { color: var(--muted); }
+.cover h1 { grid-row: 2; font-size: clamp(2.7rem, 5.1vw, 4.55rem); align-self: end; letter-spacing: -.025em; }
+.cover h2 { grid-row: 3; margin-block: .95em 1em; font: 700 clamp(1.35rem, 2.12vw, 1.9rem)/1.28 'DM Sans', sans-serif; letter-spacing: -.018em; text-wrap: balance; }
+.portrait { width: 100%; grid-area: 1 / 2 / 6 / 3; align-self: center; border-radius: 1rem; }
+.story { grid-row: 4; color: var(--muted); text-wrap: pretty; }
 .story strong { color: var(--ink); }
 .story p + p { margin-top: 1em; }
 .story .button { margin-top: 1.65rem; }
