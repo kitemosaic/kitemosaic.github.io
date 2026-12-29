@@ -19,6 +19,11 @@
   <link rel="stylesheet" href="../assets/site.css?v=2">
   <style>:root { --ink-mark: url(#ink); --ivory-mark: url(#ivory); }</style>
   <link rel="stylesheet" href="game.css?v=2">
+  <style>
+    .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin-top: 1.4rem; }
+    .game-actions .button { margin: 0; padding-inline: 1.1rem; gap: .55rem; }
+    .game-actions .text-link { color: var(--ink); min-height: 2.75rem; font-size: 1rem; gap: .4rem; }
+  </style>
   <script src="theme.js"></script>
   <script src="mystery.js" defer></script>
 </head>
@@ -65,9 +70,14 @@
           <p>They bicker, sneak off into the universe and put missing pictures back together. For a little while, everything goes quiet.</p>
           <p><strong>Then somebody opens the game.</strong></p>
           <p>One tap. Two perfectly innocent dots.</p>
-          <a class="button" href="#mystery">Try a mystery
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-          </a>
+          <div class="game-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.kitemosaic.redbluetap">Get it on Google Play<span class="sr"> — Red Blue Tap</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+            <a class="text-link" href="#mystery">Try a mystery
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <div class="characters">
