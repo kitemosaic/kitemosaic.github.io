@@ -8,11 +8,26 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Red Blue Tap by KiteMosaic. Tap blue. Leave red. Reveal the picture. Explore 800 mysteries in eight collections, learn a fact with each picture and unlock new skies as you play.">
   <title>Red Blue Tap | KiteMosaic</title>
+  <meta property="og:title" content="Red Blue Tap | KiteMosaic">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kitemosaic.github.io/redbluetap/">
+  <meta property="og:image" content="https://kitemosaic.github.io/redbluetap/assets/first-star.webp">
+  <meta property="og:image:alt" content="Red Blue Tap — a trail of red and blue dots leads to a golden kite in a sky fading from day to night.">
   <link rel="canonical" href="https://kitemosaic.github.io/redbluetap/">
   <link rel="preload" href="assets/fonts/dynapuff.ttf" as="font" type="font/ttf" crossorigin>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="theme.css?v=2">
   <style>
+    .game-hero { padding-top: .5rem; }
+    .game-title { width: min(100%, 50rem); margin-inline: auto; }
+    .game-title img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: clamp(1rem, 2.5vw, 2rem);
+      box-shadow: 0 12px 36px #141d4326;
+    }
+    .mystery-scene { width: min(100%, 30rem); margin-block: 1rem .5rem; }
     .moon-answer { display: none; position: absolute; width: 26%; left: 37%; top: 22%; color: var(--ink); }
     .game-hero:has(details[open]) .question-mark { display: none; }
     .game-hero:has(details[open]) .moon-answer { display: block; }
@@ -44,8 +59,10 @@
   </header>
   <main class="game-main" id="main">
     <section class="game-hero" aria-labelledby="game-title">
-      <p class="eyebrow">Android phones and tablets · Closed testing</p>
-      <h1 class="game-title display" id="game-title">Red Blue Tap</h1>
+      <p class="eyebrow">A picture-reveal game for Android phones and tablets</p>
+      <h1 class="game-title display" id="game-title">
+        <img src="assets/first-star.webp" alt="Red Blue Tap" width="1024" height="500" fetchpriority="high">
+      </h1>
       <p class="tagline rounded"><span>Tap <b class="blue">blue.</b></span> <span>Leave <b class="red">red.</b></span> <span>Reveal the picture.</span></p>
       <div class="mystery-scene" aria-hidden="true">
         <div class="question-glow"></div>
@@ -73,7 +90,7 @@
           <p><strong>The Moon!</strong> On average, about 30 Earths could fit side by side between Earth and the Moon.</p>
         </details>
       </div>
-      <p class="game-intro">The latest closed-test update takes you from a tiny clover to the Webb telescope’s giant mirror. What will you uncover next?</p>
+      <p class="game-intro">One mystery might be a tiny clover. The next could be the Webb telescope’s giant mirror. What will you uncover?</p>
       <ul class="game-facts" aria-label="Game features">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 14.6 9.4 21 12 14.6 14.6 12 21 9.4 14.6 3 12 9.4 9.4Z" stroke-linejoin="round"/></svg>800 mysteries</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>Gentle music</li>
