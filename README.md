@@ -1,6 +1,6 @@
 # KiteMosaic website
 
-Public information for KiteMosaic games. This repository contains website content, not the Red Blue Tap Android source code.
+Public website for KiteMosaic games and apps. Android source code lives separately.
 
 ## Pages
 
@@ -8,13 +8,15 @@ Public information for KiteMosaic games. This repository contains website conten
 - Red Blue Tap: https://kitemosaic.github.io/redbluetap/
 - Privacy policy: https://kitemosaic.github.io/redbluetap/privacy.html
 
-The site uses plain HTML and CSS. There is no build step, JavaScript, analytics integration or externally loaded font. Enable GitHub Pages from `main`, `/(root)`, using **Deploy from a branch** if it is not already enabled.
+GitHub Pages publishes the root of `main`. The two landing pages use local HTML, CSS, fonts and images. There is no build step. Preview from the repository root with `python -m http.server 8000`. Check the home page, game, support and privacy links at narrow and wide widths.
 
-## Red Blue Tap theme
+## Brand and game
 
-The two Red Blue Tap pages use the approved app light palette: lavender-blue skies, an aqua glow, layered clouds, muted teal leaves and small stars. The game title and question mark use DynaPuff Semibold; the tagline uses Fredoka Semibold. Privacy text uses the system font. The shared developer home page keeps its existing styling.
+The homepage uses the orange KiteMosaic wordmark and standalone kite. Keep the supplied artwork and its proportions together. The shared font and layout rules live in `assets/site.css`. Red Blue Tap pairs the Red and Blue illustration with a navy background. First Star provides its link preview and appears when all screenshot panels are closed on larger displays.
 
-All decorative motion is CSS-only, ends within five seconds and respects reduced-motion preferences. The policy has desktop contents navigation, a single-column mobile layout and print styles. No build step or JavaScript is needed.
+The shared `redbluetap/theme.js` remembers an explicit light or dark choice locally. The default uses the system preference on the home and privacy pages and the navy palette on the game page. The optional six-dot Moon demo in `redbluetap/mystery.js` keeps its state in memory. Native disclosures let visitors see the riddle answer and browse the screenshots with JavaScript disabled. The site adds no analytics or third-party requests.
+
+The landing pages serve Latin subsets of DM Sans and Manrope. Their SIL Open Font License notices are in [dm-sans-OFL.txt](assets/fonts/dm-sans-OFL.txt) and [manrope-OFL.txt](assets/fonts/manrope-OFL.txt). The privacy page keeps its existing app theme, navigation and print styles.
 
 The original variable font files and complete SIL Open Font License notices are bundled in `redbluetap/assets/fonts/`. Sources: [DynaPuff](https://github.com/google/fonts/tree/83c62e30d87daa70216dab6b984d00d20d96d585/ofl/dynapuff) and [Fredoka](https://github.com/google/fonts/tree/83c62e30d87daa70216dab6b984d00d20d96d585/ofl/fredoka). Fonts are served by this site, with no request to Google Fonts. The decorative sky is an original SVG adaptation of the app theme.
 
@@ -30,7 +32,7 @@ For UK/EEA transparency, the policy identifies legitimate interests for limited 
 
 ## AdMob app-ads.txt
 
-When the exact authorised seller entry is available from KiteMosaic's AdMob account, place `app-ads.txt` at the repository root so it is served at `https://kitemosaic.github.io/app-ads.txt`. Use the actual publisher ID supplied by AdMob. No placeholder or sample publisher entry is published here.
+Keep the authorised seller entry at [app-ads.txt](app-ads.txt) in the repository root so that it remains available at https://kitemosaic.github.io/app-ads.txt.
 
 ## Copyright
 

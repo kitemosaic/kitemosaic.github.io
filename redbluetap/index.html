@@ -1,123 +1,181 @@
 <!doctype html>
-<html lang="en" data-appearance="system">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#aab8de">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Red Blue Tap by KiteMosaic. Tap blue. Leave red. Reveal the picture. Explore 800 mysteries in eight collections, learn a fact with each picture and unlock new skies as you play.">
-  <title>Red Blue Tap | KiteMosaic</title>
-  <meta property="og:title" content="Red Blue Tap | KiteMosaic">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kitemosaic.github.io/redbluetap/">
-  <meta property="og:image" content="https://kitemosaic.github.io/redbluetap/assets/first-star.webp">
-  <meta property="og:image:alt" content="Red Blue Tap — a trail of red and blue dots leads to a golden kite in a sky fading from day to night.">
+  <title>Red Blue Tap — Meet Red &amp; Blue | KiteMosaic</title>
+  <meta name="description" content="Tap blue. Leave red. Reveal the picture. Meet Red and Blue, try a mystery and see the 800 pictures and evolving skies in KiteMosaic’s Android game.">
+  <meta name="theme-color" content="#141831">
   <link rel="canonical" href="https://kitemosaic.github.io/redbluetap/">
-  <link rel="preload" href="assets/fonts/dynapuff.ttf" as="font" type="font/ttf" crossorigin>
+  <meta property="og:title" content="Red Blue Tap — KiteMosaic">
+  <meta property="og:description" content="What do two dots do when you close the game? Meet Red and Blue, then try a picture mystery.">
+  <meta property="og:url" content="https://kitemosaic.github.io/redbluetap/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kitemosaic.github.io/redbluetap/assets/first-star.webp">
+  <meta property="og:image:alt" content="A golden kite takes shape among the stars above Red Blue Tap’s clouds.">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preload" href="../assets/fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <style>:root { --ink-mark: url(#ink); --ivory-mark: url(#ivory); }</style>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>:root { --ink-mark: url(#ink); --ivory-mark: url(#ivory); }</style>
+  <link rel="stylesheet" href="game.css">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="theme.css?v=2">
-  <style>
-    .game-hero { padding-top: .5rem; }
-    .game-title { width: min(100%, 50rem); margin-inline: auto; }
-    .game-title img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: clamp(1rem, 2.5vw, 2rem);
-      box-shadow: 0 12px 36px #141d4326;
-    }
-    .mystery-scene { width: min(100%, 30rem); margin-block: 1rem .5rem; }
-    .moon-answer { display: none; position: absolute; width: 26%; left: 37%; top: 22%; color: var(--ink); }
-    .game-hero:has(details[open]) .question-mark { display: none; }
-    .game-hero:has(details[open]) .moon-answer { display: block; }
-    .sample { max-width: 32rem; margin: 1.2rem auto 0; }
-    .sample p { margin: .5rem auto 1rem; }
-    .sample .rounded { color: var(--ink); font-size: 1.3rem; line-height: 1.4; }
-    .sample summary { cursor: pointer; list-style: none; }
-    .sample summary::-webkit-details-marker { display: none; }
-    .sample details[open] .show-answer, .sample details:not([open]) .hide-answer { display: none; }
-    .discover { max-width: 59rem; margin: 3rem auto 0; border-top: 1px solid var(--line); padding-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); }
-    .discover h2 { font-size: 1.7rem; margin: 0 0 .75rem; }
-    .discover p { margin-bottom: 0; }
-    .discover svg { vertical-align: -.12em; margin-right: .4rem; width: 1em; height: 1em; }
-    .discover strong, .sample strong { color: var(--ink); }
-    @media (max-width: 44rem) {
-      .discover { grid-template-columns: 1fr; margin-top: 2rem; padding-top: 2rem; }
-      .moon-answer { top: 26%; width: 30%; left: 35%; }
-    }
-  </style>
+  <script src="mystery.js" defer></script>
 </head>
-<body class="game-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="sky" aria-hidden="true"><img class="sky-art" src="assets/sky.svg" alt="" width="1600" height="1100"></div>
-  <header class="site-header">
-    <a class="brand" href="../">KiteMosaic</a>
-    <nav aria-label="Main navigation"><a href="privacy.html">Privacy Policy</a><a href="#support">Support</a>
-      <label class="appearance-control" hidden><span>Theme</span><select id="appearance" name="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<body class="game">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" class="filters" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Lift the orange and the lettering off the approved image's paper background. -->
+      <filter id="ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   0 0 -1.42 1.26 0"/>
+      </filter>
+      <filter id="ivory" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix values="0 0 0 0 1   -.44 0 .44 0 .99   -.98 0 .98 0 .99   0 0 -1.42 1.26 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <header class="wrap bar">
+    <div class="identity">
+      <a class="brand" href="../" aria-label="KiteMosaic home">
+        <img src="../assets/wordmark.webp" width="1536" height="1024" alt="KiteMosaic">
+      </a>
+      <span>Red Blue Tap</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="#mystery">How to play</a>
+      <a href="#inside">Inside the game</a>
+      <a href="#support">Support</a>
+      <label class="appearance-control" hidden>
+        <span class="sr">Theme</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+        <select id="appearance" name="appearance" title="Theme">
+          <option value="system">Default</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
     </nav>
   </header>
-  <main class="game-main" id="main">
-    <section class="game-hero" aria-labelledby="game-title">
-      <p class="eyebrow">A picture-reveal game for Android phones and tablets</p>
-      <h1 class="game-title display" id="game-title">
-        <img src="assets/first-star.webp" alt="Red Blue Tap" width="1024" height="500" fetchpriority="high">
-      </h1>
-      <p class="tagline rounded"><span>Tap <b class="blue">blue.</b></span> <span>Leave <b class="red">red.</b></span> <span>Reveal the picture.</span></p>
-      <div class="mystery-scene" aria-hidden="true">
-        <div class="question-glow"></div>
-        <svg class="mystery-threads" viewBox="0 0 600 300" preserveAspectRatio="none" fill="none">
-          <path d="M72 207 144 54 480 81" stroke="#687aaa" stroke-width="1.15" opacity=".2"/>
-          <path d="M204 276 144 54" stroke="#687aaa" stroke-width="1" opacity=".13"/>
-          <path class="signal" d="M72 207 144 54 480 81" stroke="#f4f7ff" stroke-width="2" stroke-linecap="round"/>
-          <path class="signal signal-two" d="M144 54 204 276 420 285" stroke="#f4f7ff" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="orb orb-one"></span><span class="orb orb-red orb-two"></span>
-        <span class="orb orb-red orb-three"></span><span class="orb orb-four"></span>
-        <span class="orb orb-five"></span><span class="orb orb-six"></span>
-        <span class="ghost-dot ghost-one"></span><span class="ghost-dot ghost-two"></span>
-        <span class="ghost-dot ghost-three"></span><span class="ghost-dot ghost-four"></span>
-        <span class="question-mark display">?</span>
-        <svg class="moon-answer" viewBox="0 0 120 120" fill="none">
-          <path d="M58 10A50 50 0 1 0 108 81A43 43 0 0 1 58 10Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M87 9Q89 26 101 27Q89 28 87 45Q85 28 73 27Q85 26 87 9Z" fill="#fff6cf" stroke="#edbc67"/>
-        </svg>
+  <main id="main" class="wrap">
+    <section aria-labelledby="game-title">
+      <div class="cover">
+        <h1 id="game-title">Red &amp; Blue<span class="sr"> from Red Blue Tap</span></h1>
+        <h2>What do two dots do when you close the game?</h2>
+        <img class="portrait" src="assets/red-and-blue.webp" srcset="assets/red-and-blue-small.webp 786w, assets/red-and-blue.webp 1536w" sizes="(max-width: 800px) 100vw, (max-width: 1335px) 55vw, 732px" width="1536" height="1024" alt="Red shushes us as Blue dozes against him. A dragonfly and a ringed planet glow in the sky above the clouds." fetchpriority="high">
+        <div class="story">
+          <p>They bicker, sneak off into the universe and put missing pictures back together. For a little while, everything goes quiet.</p>
+          <p><strong>Then somebody opens the game.</strong></p>
+          <p>One tap. Two perfectly innocent dots.</p>
+          <a class="button" href="#mystery">Try a mystery
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
       </div>
-      <div class="sample">
-        <p class="rounded">I change shape in the night sky, but I’m always round. What am I?</p>
-        <details>
-          <summary class="pill-link"><span class="show-answer">Reveal the picture</span><span class="hide-answer">Hide the answer</span></summary>
+      <div class="characters">
+        <div>
+          <h3 class="red">Red</h3>
+          <p>He pokes Blue just to see what happens. He’ll also sit still for an hour if it means Blue gets to sleep.</p>
+        </div>
+        <div>
+          <h3 class="blue">Blue</h3>
+          <p>He’s been awake for the last ten minutes. He wants to see how long Red can sit still.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="mystery" aria-labelledby="mystery-title">
+      <div class="chapter-intro">
+        <p class="chapter-name">How to play</p>
+        <h2 id="mystery-title">Tap <span class="blue">blue.</span> <br>Leave <span class="red">red.</span> <br>Reveal the picture.</h2>
+        <p>Try this little mystery. Each blue dot draws another part of the picture.</p>
+        <p class="riddle">I change shape in the night sky, but I’m always round. What am I?</p>
+        <details id="solution">
+          <summary>Reveal the answer</summary>
           <p><strong>The Moon!</strong> On average, about 30 Earths could fit side by side between Earth and the Moon.</p>
         </details>
       </div>
-      <p class="game-intro">One mystery might be a tiny clover. The next could be the Webb telescope’s giant mirror. What will you uncover?</p>
-      <ul class="game-facts" aria-label="Game features">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 14.6 9.4 21 12 14.6 14.6 12 21 9.4 14.6 3 12 9.4 9.4Z" stroke-linejoin="round"/></svg>800 mysteries</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>Gentle music</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15" stroke-linejoin="round"/></svg>8 collections</li>
-      </ul>
+      <div class="board night" role="group" aria-labelledby="mystery-title">
+        <div class="drawing">
+          <svg viewBox="0 0 320 224" aria-hidden="true" class="moon">
+            <g stroke="#f8f7ff" stroke-width="3.5" stroke-linecap="round" fill="none">
+              <path d="M160 32A80 80 0 0 0 91 72"/>
+              <path d="M91 72A80 80 0 0 0 91 152"/>
+              <path d="M91 152A80 80 0 0 0 160 192"/>
+              <path d="M160 192A80 80 0 0 0 231 149"/>
+              <path d="M231 149C201 160 172 144 158 121"/>
+              <path d="M158 121C141 93 139 63 160 32"/>
+            </g>
+            <path class="spark" d="M221 44Q222 64 237 65Q223 67 221 86Q219 67 205 65Q219 64 221 44Z" fill="#fff4be"/>
+          </svg>
+          <span class="unknown" aria-hidden="true">?</span>
+          <div class="targets" hidden>
+            <button class="dot good" aria-label="Blue dot 1" style="--x:50%;--y:14.3%"></button>
+            <button class="dot good" aria-label="Blue dot 2" style="--x:28.4%;--y:32.1%"></button>
+            <button class="dot good" aria-label="Blue dot 3" style="--x:28.4%;--y:67.9%"></button>
+            <button class="dot good" aria-label="Blue dot 4" style="--x:50%;--y:85.7%"></button>
+            <button class="dot good" aria-label="Blue dot 5" style="--x:72.2%;--y:66.5%"></button>
+            <button class="dot good" aria-label="Blue dot 6" style="--x:49.4%;--y:54%"></button>
+            <button class="dot decoy" aria-label="Red dot" style="--x:75%;--y:27%"></button>
+            <button class="dot decoy" aria-label="Red dot" style="--x:10%;--y:50%"></button>
+          </div>
+        </div>
+        <div class="progress" hidden>
+          <span id="score" role="status">0 of 6 blue dots</span>
+          <button class="reset" hidden>Start again</button>
+        </div>
+      </div>
     </section>
-    <div class="discover">
-      <section>
-        <h2 class="rounded"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4Q17 2 12 5v15"/></svg>Fill your Sketchbook</h2>
-        <p>Read the riddle and tap the blue dots to draw your first picture. As you play, the pictures get more intricate. Each new mystery is picked at random from pictures you haven’t discovered yet.</p>
-        <p>Every reveal comes with a <strong>Did you know?</strong> fact. Browse your finds across eight collections, with 100 pictures in each.</p>
-      </section>
-      <section>
-        <h2 class="rounded"><svg viewBox="0 0 24 24" fill="#ffdf99" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="M10 2Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 2ZM20 1L21 4 24 5 21 6 20 9 19 6 16 5 19 4Z"/></svg>Watch your sky grow</h2>
-        <p>Discover five pictures to unlock <strong>Stardust</strong>. Tap the star on the Home screen to preview all 15 skies in <strong>My Sky</strong>, from First Light to Cosmic Ocean.</p>
-        <p>Leave every red dot untouched for a <strong>Clean</strong> finish. Catch every blue dot too for <strong>Flawless</strong>. Both count towards extra sky effects, and replaying a picture keeps your best result.</p>
-      </section>
-    </div>
-    <section class="support-section" id="support" aria-labelledby="support-heading">
-      <div><h2 id="support-heading">Privacy and support</h2><p>Learn what stays on your device, how advertising services handle information, and how to use your privacy controls.</p></div>
-      <div class="support-actions"><a class="pill-link" href="privacy.html">Read the Privacy Policy</a><a href="mailto:kitemosaic@gmail.com">Contact KiteMosaic</a></div>
+
+    <section class="tour" id="inside" aria-labelledby="inside-title">
+      <p class="chapter-name">Android phones &amp; tablets</p>
+      <h2 id="inside-title">Inside Red Blue Tap</h2>
+      <div class="tour-layout">
+        <div class="choices">
+          <details name="tour" open>
+            <summary>800 mysteries</summary>
+            <p>Start with a clue. A few taps later you might be drawing a tiny clover or the giant mirror of the Webb telescope. Each new picture is picked at random from the ones you haven’t found yet.</p>
+            <a class="screen" href="assets/gameplay.webp">
+              <img src="assets/gameplay.webp" width="1344" height="756" alt="A blue dot over a partly revealed rocket in the Aurora sky. Open the full screenshot." loading="lazy">
+            </a>
+          </details>
+          <details name="tour">
+            <summary>Sketchbook</summary>
+            <p>Every picture comes with a fact. Find it again in your Sketchbook, where eight collections hold 100 pictures each. Replay any picture and you’ll keep your best result.</p>
+            <a class="screen" href="assets/sketchbook.webp">
+              <img src="assets/sketchbook.webp" width="1344" height="756" alt="Sketchbook discoveries and personal bests. Open the full screenshot." loading="lazy">
+            </a>
+          </details>
+          <details name="tour">
+            <summary>My Sky</summary>
+            <p>Five discoveries unlock Stardust. Tap the star on the Home screen to preview all 15 skies, from First Light to Cosmic Ocean. Pick a favourite or let your sky change as you play.</p>
+            <a class="screen" href="assets/my-sky.webp">
+              <img src="assets/my-sky.webp" width="1344" height="756" alt="The My Sky gallery with previews of unlocked skies. Open the full screenshot." loading="lazy">
+            </a>
+          </details>
+          <details name="tour">
+            <summary>Golden Universe</summary>
+            <p>Leave red untouched for a Clean finish. Catch every blue dot too for Flawless. Both add details to your sky. Finish all 800 pictures without tapping red to see the Golden Universe.</p>
+            <a class="screen" href="assets/golden-universe.webp">
+              <img src="assets/golden-universe.webp" width="1344" height="756" alt="A butterfly revealed against the Golden Universe sky. Open the full screenshot." loading="lazy">
+            </a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Privacy &amp; support</h2>
+      <div class="support-links">
+        <a href="privacy.html" class="text-link">Privacy policy
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="text-link" href="mailto:kitemosaic@gmail.com">Contact KiteMosaic
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="footer-top"><p>© 2026 KiteMosaic. All rights reserved.</p><p>Hosted by GitHub Pages. <a href="privacy.html#website">Website privacy</a></p></div>
-    <p class="font-credit">Typefaces: <a href="assets/fonts/dynapuff-OFL.txt">DynaPuff</a> and <a href="assets/fonts/fredoka-OFL.txt">Fredoka</a>, SIL Open Font License.</p>
+  <footer class="wrap foot">
+    <p>© 2026 KiteMosaic</p>
+    <div><a href="../">KiteMosaic home</a><a href="privacy.html#website">Website privacy</a></div>
   </footer>
 </body>
 </html>
-
